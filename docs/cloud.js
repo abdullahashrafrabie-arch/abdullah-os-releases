@@ -58,7 +58,8 @@
   /* ---------- الدخول بمجيك لينك ---------- */
   function redirectTo() {
     if (window.aos && typeof window.aos.onDeepLink === 'function') return 'abdullahos://auth/callback';
-    return location.origin + '/';
+    // نفس المجلد اللي الصفحة فيه (يشتغل على فيرسل "/" وعلى GitHub Pages "/abdullah-os-releases/")
+    return location.origin + location.pathname.replace(/[^/]*$/, '');
   }
 
   function sendLink(email) {
