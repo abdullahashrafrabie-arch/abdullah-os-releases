@@ -193,7 +193,9 @@
       var uid = userId();
       if (!tk || !uid) throw new Error('no session');
       scan();
-      return push(tk, uid).then(function () { return pull(tk); });
+      /* الأول نسحب: التغييرات الأحدث من الأجهزة التانية تتحط محليًا، وبعدين نرفع الباقي.
+         كده اللي أحدث فعلًا (updated_at) هو اللي بيفوز، مش اللي اتبعت آخر. */
+      return pull(tk).then(function (n) { return push(tk, uid).then(function () { return n; }); });
     }).then(function (n) {
       netNote = ''; saveLocal(); return n;
     }).catch(function (e) {
